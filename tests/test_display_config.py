@@ -17,7 +17,7 @@ class DisplayTests(unittest.TestCase):
 
     def test_canvas_drawing_and_scrolled_hit_coordinates_agree(self):
         c = DesignCanvas(self.root)
-        for scale in (1, 1.5, 2, 1):
+        for scale in (1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 1):
             c.design_scale = scale
             item = c.create_rectangle(172, 0, 332, 84)
             self.assertEqual(c.coords(item), [172*scale, 0, 332*scale, 84*scale])
@@ -34,7 +34,7 @@ class DisplayTests(unittest.TestCase):
             app = VinylStudio()
         try:
             sidebar = app.sidebar_landscape.master
-            for scale in (1, 1.5, 2, 1.5, 1):
+            for scale in (1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 1):
                 with patch.object(self.root, 'winfo_width', return_value=round(1440*scale)), patch.object(self.root, 'winfo_height', return_value=round(920*scale)):
                     app.layout.fit()
                 self.assertEqual(int(sidebar.cget('width')), round(170*scale))

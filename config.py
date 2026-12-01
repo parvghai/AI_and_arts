@@ -1,8 +1,13 @@
 """Shared musical defaults and scale helpers."""
 from pathlib import Path
+import os
+import sys
 
-APP_DIR = Path(__file__).resolve().parent
-LOG_DIR = APP_DIR / "logs"
+APP_DIR = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
+# Installed program files are read-only; source launches retain their local logs.
+DATA_DIR = (Path(os.environ.get('LOCALAPPDATA', Path.home() / 'AppData' / 'Local'))
+            / 'Vinyl Studio') if getattr(sys, 'frozen', False) else APP_DIR
+LOG_DIR = DATA_DIR / "logs"
 NOTES = ("C", "D", "E", "F", "G", "A", "B")
 MAJOR_INTERVALS = (0, 2, 4, 5, 7, 9, 11)
 DEFAULT_BPM = 100

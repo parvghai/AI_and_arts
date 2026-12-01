@@ -123,6 +123,10 @@ def install_runtime():
 
 
 def ensure_runtime():
+    if getattr(sys, 'frozen', False):
+        # Dependencies are shipped by PyInstaller. Never run this executable as
+        # a Python interpreter or invoke pip/venv from an installed application.
+        return True
     if sys.version_info < (3, 11):
         raise SystemExit('Install 64-bit Python 3.11 or newer, including Tcl/Tk, then run main.py.')
     try:

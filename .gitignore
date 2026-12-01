@@ -33,3 +33,9 @@
 !/models/runtime/best_model_4x768.pt
 
 !/vinyl-studio-ui.png
+!/packaging/
+!/packaging/windows/
+/packaging/windows/__pycache__/
+!/tests/test_packaging.py
+!/.github/
+!/.github/workflows/
